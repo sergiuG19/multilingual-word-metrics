@@ -13,7 +13,7 @@ import {
   evaluateFocusKeyword,
   STOP_WORDS,
   READING_SPEEDS,
-} from '../src/index.ts';
+} from '../dist/index.js';
 
 test('multilingual-word-metrics core engine', async (t) => {
   await t.test('counts words, characters, sentences, and paragraphs', () => {

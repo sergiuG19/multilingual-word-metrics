@@ -3,12 +3,25 @@
   "version": "1.0.0",
   "description": "Zero-dependency TypeScript computational linguistics & SEO text metrics engine using Intl.Segmenter, acoustic speaking-time pause math, and multilingual N-gram keyword density.",
   "type": "module",
-  "main": "./src/index.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "test": "node --test tests/**/*.test.mjs"
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test tests/**/*.test.mjs"
   },
   "keywords": [
     "word-counter",
@@ -27,7 +40,13 @@
     "type": "git",
     "url": "git+https://github.com/sergiuG19/multilingual-word-metrics.git"
   },
+  "bugs": {
+    "url": "https://github.com/sergiuG19/multilingual-word-metrics/issues"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  },
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=20.0.0"
   }
 }

@@ -1,8 +1,14 @@
 # multilingual-word-metrics
 
-Zero-dependency TypeScript engine for multilingual word/sentence segmentation (`Intl.Segmenter`), Flesch readability scoring, acoustic speaking-time pause calculation, and N-gram keyword density analysis across 7 languages (`en`, `de`, `es`, `fr`, `ro`, `pt`, `it`).
+Zero-dependency TypeScript/ESM library for multilingual word/sentence segmentation (`Intl.Segmenter`), Flesch readability scoring, acoustic speaking-time pause calculation, and N-gram keyword density analysis across 7 languages (`en`, `de`, `es`, `fr`, `ro`, `pt`, `it`).
 
 **Live Interactive Web Tool:** [Word, Character & Keyword Density Counter on ToolsMetrics](https://www.toolsmetrics.com/word-counter)
+
+## Installation
+
+```bash
+npm install multilingual-word-metrics
+```
 
 ## Features
 
@@ -14,8 +20,6 @@ Zero-dependency TypeScript engine for multilingual word/sentence segmentation (`
 
 ## Usage
 
-Runs natively in modern TypeScript bundlers and Node.js 22+ (with built-in TypeScript stripping):
-
 ```ts
 import {
   analyzeTextMetrics,
@@ -25,7 +29,7 @@ import {
   evaluateFocusKeyword,
   READING_SPEEDS,
   SPEAKING_SPEEDS,
-} from './src/index.ts';
+} from 'multilingual-word-metrics';
 
 const text =
   'Semantic search engines evaluate topical depth, clear structure, and concise sentences.';
@@ -46,10 +50,11 @@ console.log({
 });
 ```
 
-## Running Tests
+## Development
 
 ```bash
-node --test tests/**/*.test.mjs
+npm run build
+npm test
 ```
 
 ## License
